@@ -7,8 +7,8 @@ export function createChatModel() {
     throw new Error('LLM_API_KEY 未配置，请检查 server/.env')
   }
   return new ChatOpenAI({
-    modelName: process.env.LLM_MODEL || 'sensenova-6.7-flash-lite',
-    openAIApiKey: process.env.LLM_API_KEY,
+    model: process.env.LLM_MODEL || 'sensenova-6.7-flash-lite',
+    apiKey: process.env.LLM_API_KEY,
     configuration: { baseURL: process.env.LLM_BASE_URL },
     streaming: true,
     temperature: 0.7,
