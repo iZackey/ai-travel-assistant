@@ -48,7 +48,7 @@ router.post('/travel/recommend', async (req, res) => {
   })
 
   if (result.ok) writeSSE(res, { type: 'complete', data: result.data })
-  else writeSSE(res, { type: 'error', message: result.error })
+  else if (!result.aborted) writeSSE(res, { type: 'error', message: result.error })
   endSSE(res)
 })
 
@@ -68,7 +68,7 @@ router.post('/travel/chat', async (req, res) => {
   })
 
   if (result.ok) writeSSE(res, { type: 'complete', data: result.data })
-  else writeSSE(res, { type: 'error', message: result.error })
+  else if (!result.aborted) writeSSE(res, { type: 'error', message: result.error })
   endSSE(res)
 })
 

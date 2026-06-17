@@ -25,6 +25,7 @@ export async function streamRecommendation({ city, budget, days }, { onChunk, on
     }
     return { ok: true, data: parsed.data }
   } catch (e) {
+    if (signal?.aborted) return { ok: false, aborted: true, error: 'aborted', raw: full }
     onError?.(e.message)
     return { ok: false, error: e.message, raw: full }
   }
@@ -48,6 +49,7 @@ export async function streamChat(messages, { onChunk, onError, signal } = {}) {
     }
     return { ok: true, data: { success: true, reply: full } }
   } catch (e) {
+    if (signal?.aborted) return { ok: false, aborted: true, error: 'aborted', raw: full }
     onError?.(e.message)
     return { ok: false, error: e.message, raw: full }
   }
