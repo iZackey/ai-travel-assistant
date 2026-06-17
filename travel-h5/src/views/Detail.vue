@@ -2,17 +2,17 @@
   <div class="detail">
     <van-nav-bar :title="(itinerary?.city || '行程') + '行程规划'" left-arrow @click-left="$router.back()">
       <template #right>
-        <span v-if="itinerary" class="budget-tip">预算: ¥{{ itinerary.totalBudget }}</span>
+        <span v-if="itinerary" class="budget-tip">预算: ¥{{ itinerary.totalBudget ?? '-' }}</span>
       </template>
     </van-nav-bar>
 
     <template v-if="itinerary">
       <div class="overview card">
-        <div class="title">{{ itinerary.city }} · {{ itinerary.days }}天行程</div>
-        <div class="budget">预算: ¥{{ itinerary.totalBudget }}</div>
+        <div class="title">{{ itinerary.city }} · {{ itinerary.days ?? '-' }}天行程</div>
+        <div class="budget">预算: ¥{{ itinerary.totalBudget ?? '-' }}</div>
       </div>
 
-      <van-collapse v-model="activeNames" class="day-collapse">
+      <van-collapse v-if="itinerary.dailyItinerary && itinerary.dailyItinerary.length" v-model="activeNames" class="day-collapse">
         <van-collapse-item v-for="day in itinerary.dailyItinerary" :key="day.day" :title="day.date || ('第' + day.day + '天')" :name="day.day">
           <SpotItem v-if="day.morning" period="上午" :spot="day.morning" color="#FF9500" />
           <SpotItem v-if="day.afternoon" period="下午" :spot="day.afternoon" color="#3F8CFF" />
