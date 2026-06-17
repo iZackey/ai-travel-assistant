@@ -30,7 +30,7 @@
 </template>
 
 <script setup>
-import { ref, nextTick } from 'vue'
+import { ref, nextTick, onBeforeUnmount } from 'vue'
 import { showToast } from 'vant'
 import { streamRequest } from '../utils/sse.js'
 import { useChatStore } from '../stores/chat.js'
@@ -40,6 +40,7 @@ const chatStore = useChatStore()
 const input = ref('')
 const sending = ref(false)
 const listRef = ref(null)
+const abortRef = ref(null)
 const quickQuestions = ['北京有哪些必去的景点？', '上海美食推荐', '成都三日游攻略', '如何选择旅行保险？']
 
 function now() {
@@ -68,6 +69,8 @@ async function send(text) {
   await scrollToBottom()
 
   let errorMsg = null
+  const controller = new AbortController()
+  abortRef.value = controller
   await streamRequest('/api/travel/chat', { messages: history }, {
     onChunk: (c) => {
       chatStore.messages[aiIdx].content += c
@@ -78,6 +81,7 @@ async function send(text) {
       chatStore.messages[aiIdx].typing = false
     },
     onError: (e) => { errorMsg = e.message },
+    signal: controller.signal,
   })
 
   chatStore.messages[aiIdx].typing = false
@@ -88,6 +92,10 @@ async function send(text) {
   sending.value = false
   scrollToBottom()
 }
+
+onBeforeUnmount(() => {
+  abortRef.value?.abort()
+})
 </script>
 
 <style scoped>

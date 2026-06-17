@@ -53,7 +53,7 @@
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, reactive, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import { showToast } from 'vant'
 import { streamRequest } from '../utils/sse.js'
@@ -68,6 +68,7 @@ const form = reactive({ city: '北京', budget: '', days: 3 })
 const showCityPicker = ref(false)
 const loading = ref(false)
 const loadingText = ref('正在为您规划行程，请稍候...')
+const abortRef = ref(null)
 
 function onPickCity({ selectedValues }) {
   form.city = Array.isArray(selectedValues) ? (selectedValues[0] || '北京') : selectedValues
@@ -83,6 +84,8 @@ async function onSubmit() {
   travelStore.setLoading(true)
   let errorMsg = null
   let result = null
+  const controller = new AbortController()
+  abortRef.value = controller
 
   try {
     await streamRequest('/api/travel/recommend',
@@ -90,6 +93,7 @@ async function onSubmit() {
       {
         onComplete: (data) => { result = data },
         onError: (e) => { errorMsg = e.message },
+        signal: controller.signal,
       }
     )
     if (errorMsg) { showToast(errorMsg); return }
@@ -101,6 +105,10 @@ async function onSubmit() {
     travelStore.setLoading(false)
   }
 }
+
+onBeforeUnmount(() => {
+  abortRef.value?.abort()
+})
 </script>
 
 <style scoped>
