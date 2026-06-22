@@ -10,9 +10,30 @@
 
 <script setup>
 defineProps({
-  role: { type: String, required: true }, // 'user' | 'assistant'
+  /**
+   * 角色类型，用于区分消息发送者
+   * @type {string}
+   * @required
+   * @values 'user', 'assistant'
+   */
+  role: { type: String, required: true },
+  /**
+   * 消息内容
+   * @type {string}
+   * @default ''
+   */
   content: { type: String, default: '' },
+  /**
+   * 消息发送时间
+   * @type {string}
+   * @default ''
+   */
   time: { type: String, default: '' },
+  /**
+   * 是否正在输入（显示打字光标动画）
+   * @type {boolean}
+   * @default false
+   */
   typing: { type: Boolean, default: false },
 })
 
