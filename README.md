@@ -11,6 +11,13 @@
 - 预算明细分配（住宿、餐饮、交通、门票、其他）
 - 温馨提示与注意事项
 
+### 运行截图
+
+<img src="./docs/images/ScreenShot_2026-06-22_154201_482.png" alt="运行截图1" width="350px">
+<img src="./docs/images/ScreenShot_2026-06-22_154355_044.png" alt="运行截图2" width="350px">
+<img src="./docs/images/ScreenShot_2026-06-22_155037_620.png" alt="运行截图3" width="350px">
+
+
 ### 💬 AI 旅游对话
 支持多轮实时对话，用户可以就旅游相关问题随时咨询 AI 助手，获得即时回复。
 

@@ -3,4 +3,6 @@ dist/
 .env
 *.log
 .DS_Store
-/docs
+/docs/项目文档.md
+/docs/UI设计图
+/docs/superpowers
