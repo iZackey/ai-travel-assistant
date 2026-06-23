@@ -1,0 +1,32 @@
+# docker-compose.yml — 服务编排
+
+services:
+  # 后端：Express.js 服务
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: travel-server
+    env_file:
+      - ./server/.env
+    restart: unless-stopped
+    networks:
+      - travel-net
+
+  # 前端：Vue 3 构建产物 + Nginx 静态服务
+  web:
+    build:
+      context: ./travel-h5
+      dockerfile: Dockerfile
+    container_name: travel-web
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+    restart: unless-stopped
+    networks:
+      - travel-net
+
+networks:
+  travel-net:
+    driver: bridge
